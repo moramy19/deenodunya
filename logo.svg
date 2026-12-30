@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="55%" stop-color="#042F2E"/>
+      <stop offset="100%" stop-color="#06121C"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Outer 8-point Islamic geometric star -->
+  <g transform="translate(256 256)">
+    <rect x="-132" y="-132" width="264" height="264" rx="26" fill="none" stroke="url(#emerald)" stroke-width="14" opacity="0.85"/>
+    <rect x="-132" y="-132" width="264" height="264" rx="26" fill="none" stroke="url(#gold)" stroke-width="14" transform="rotate(45)" opacity="0.95"/>
+    <circle cx="0" cy="0" r="102" fill="#06221F" stroke="url(#gold)" stroke-width="6" opacity="0.9"/>
+    <!-- Radiant Crescent Moon -->
+    <path d="M 18 -64 A 66 66 0 1 0 18 64 A 50 50 0 1 1 18 -64 Z" fill="url(#gold)"/>
+    <!-- Guiding Star -->
+    <polygon points="44,-22 50,-6 66,0 50,6 44,22 38,6 22,0 38,-6" fill="#34D399"/>
+  </g>
+</svg>

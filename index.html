@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061311" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DeenFlow" />
+  <title>DeenFlow — Quran, Prayer Times, Qiblah, Hadith & Duas</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="DeenFlow Logo" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">DeenFlow</h1>
+          <div id="hijriHeaderDate" class="brand-sub">Loading Islamic date…</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="locationChipBtn" class="icon-pill" title="Change City & Council">
+          <span class="dot-emerald"></span>
+          <span id="headerCityLabel">Phoenix, US</span>
+        </button>
+        <button id="themeToggleBtn" class="circle-btn" aria-label="Toggle theme" title="Light / Dark Mode">☀️</button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- TAB 1: PRAYER & RAMADAN -->
+      <section id="tab-prayer" class="tab-panel active">
+        <!-- Ramadan Countdown Hero -->
+        <div class="hero-card hero-ramadan">
+          <div class="hero-top-row">
+            <span class="pill pill-gold" id="ramadanPhaseBadge">🌙 RAMADAN COUNTDOWN</span>
+            <button id="openRamadanTableBtn" class="ghost-btn">30-Day Timetable ›</button>
+          </div>
+          <div id="ramadanCountdownMain" class="ramadan-countdown-grid">
+            <div class="cd-box"><span id="cdDays">--</span><small>DAYS</small></div>
+            <div class="cd-box"><span id="cdHours">--</span><small>HRS</small></div>
+            <div class="cd-box"><span id="cdMins">--</span><small>MIN</small></div>
+          </div>
+          <div id="ramadanSubtitle" class="hero-subtext">Calculating next Ramadan start…</div>
+          <div class="suhoor-iftar-row">
+            <div class="si-card si-suhoor">
+              <span class="si-label">🌙 SUHOOR ENDS (FAJR)</span>
+              <strong id="suhoorTime">--:--</strong>
+              <small id="imsakTime">Imsak --:--</small>
+            </div>
+            <div class="si-card si-iftar">
+              <span class="si-label">🌅 IFTAR (MAGHRIB)</span>
+              <strong id="iftarTime">--:--</strong>
+              <small>Sunset break fast</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Prayer Hero -->
+        <div class="hero-card hero-prayer">
+          <div class="hero-top-row">
+            <span class="pill pill-emerald">🕌 NEXT PRAYER</span>
+            <span id="councilBadge" class="pill pill-dark">ISNA</span>
+          </div>
+          <div class="next-prayer-row">
+            <div>
+              <div id="nextPrayerName" class="next-prayer-name">—</div>
+              <div id="nextPrayerAt" class="hero-subtext">at --:--</div>
+            </div>
+            <div class="countdown-pill">
+              <small>IN</small>
+              <strong id="nextPrayerCountdown">--:--:--</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Prayer Times List -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Daily Prayer Times</h2>
+            <button id="editPrayerSettingsBtn" class="text-btn">City &amp; Council ⚙️</button>
+          </div>
+          <div id="prayerTimesList" class="prayer-list"></div>
+        </div>
+
+        <!-- Nearest Masjids / Mosques -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Nearest Masjids</h2>
+            <button id="findMasjidsBtn" class="btn-sm btn-sapphire">📍 Find Nearby</button>
+          </div>
+          <p class="muted-note" id="masjidStatus">Tap "Find Nearby" to look up mosques near your GPS or selected city.</p>
+          <div id="masjidList" class="masjid-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HOLY QURAN -->
+      <section id="tab-quran" class="tab-panel">
+        <!-- Surah List View -->
+        <div id="quranListView">
+          <div class="hero-card hero-quran">
+            <div class="hero-top-row">
+              <span class="pill pill-gold">📖 THE NOBLE QURAN</span>
+              <span class="pill pill-dark">Uthmani · Certified</span>
+            </div>
+            <h2 class="hero-heading">Read, Listen &amp; Reflect</h2>
+            <p class="hero-subtext">Standard Uthmani Arabic, shadda-accurate pronunciation transliteration &amp; M.A.S. Abdel Haleem / Dr. Mustafa Khattab translations.</p>
+            <div id="continueReadingBar" class="continue-bar hidden">
+              <div>
+                <small>CONTINUE READING</small>
+                <strong id="continueReadingText">Al-Fatihah · Ayah 1</strong>
+              </div>
+              <button id="continueReadingBtn" class="btn-sm btn-gold">Resume ›</button>
+            </div>
+          </div>
+
+          <div class="search-row">
+            <input id="surahSearchInput" type="search" class="search-input" placeholder="Search Surah by name or number (e.g. Yasin, Kahf, 36)…" />
+          </div>
+
+          <div class="chip-row">
+            <button class="filter-chip active" data-quran-filter="all">All 114 Surahs</button>
+            <button class="filter-chip" data-quran-filter="popular">Popular</button>
+            <button class="filter-chip" data-quran-filter="bookmarks">★ Bookmarks (<span id="quranBookmarkCount">0</span>)</button>
+          </div>
+
+          <div id="surahList" class="surah-list"></div>
+        </div>
+
+        <!-- Surah Reader View -->
+        <div id="quranReaderView" class="hidden">
+          <div class="reader-topbar">
+            <button id="backToSurahsBtn" class="btn-sm btn-dark">← Surahs</button>
+            <div class="reader-title-wrap">
+              <strong id="readerSurahName">Al-Fatihah</strong>
+              <small id="readerSurahMeta">The Opener · 7 Ayahs</small>
+            </div>
+            <button id="playSurahBtn" class="btn-sm btn-emerald">▶ Listen</button>
+          </div>
+
+          <!-- Reader Controls -->
+          <div class="card reader-controls">
+            <div class="control-group">
+              <label for="translationSelect">Translation</label>
+              <select id="translationSelect" class="select-input">
+                <option value="haleem">M.A.S. Abdel Haleem</option>
+                <option value="khattab">Dr. Mustafa Khattab (The Clear Quran)</option>
+                <option value="saheeh">Saheeh International</option>
+              </select>
+            </div>
+            <div class="control-toggles">
+              <label class="toggle-pill">
+                <input type="checkbox" id="showTranslitToggle" checked />
+                <span>Pronunciation</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="wordByWordToggle" />
+                <span>Word-by-Word</span>
+              </label>
+              <div class="font-size-btns">
+                <button id="fontSmallerBtn" class="mini-btn" aria-label="Smaller Arabic">A-</button>
+                <button id="fontLargerBtn" class="mini-btn" aria-label="Larger Arabic">A+</button>
+              </div>
+            </div>
+            <div id="audioPlayerBar" class="audio-bar hidden">
+              <span id="audioStatusLabel">Playing Mishary Alafasy…</span>
+              <button id="stopAudioBtn" class="mini-btn btn-rose">■ Stop</button>
+            </div>
+          </div>
+
+          <div id="bismillahBanner" class="bismillah-banner">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+          <div id="ayahList" class="ayah-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: QIBLAH COMPASS -->
+      <section id="tab-qiblah" class="tab-panel">
+        <div class="hero-card hero-qiblah">
+          <div class="hero-top-row">
+            <span class="pill pill-emerald">🧭 QIBLAH DIRECTION</span>
+            <span id="qiblahCityBadge" class="pill pill-dark">Phoenix, US</span>
+          </div>
+          <div class="qiblah-metrics">
+            <div>
+              <small>KAABA BEARING</small>
+              <strong id="qiblahBearingText">--°</strong>
+            </div>
+            <div>
+              <small>DISTANCE TO MAKKAH</small>
+              <strong id="qiblahDistanceText">-- mi</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card compass-card">
+          <div id="qiblahAlignBanner" class="align-banner">Point the gold Kaaba marker straight up</div>
+          <div class="compass-stage">
+            <div class="compass-outer">
+              <div id="compassDial" class="compass-dial">
+                <span class="cardinal c-n">N</span>
+                <span class="cardinal c-e">E</span>
+                <span class="cardinal c-s">S</span>
+                <span class="cardinal c-w">W</span>
+                <div id="qiblahNeedle" class="qiblah-needle">
+                  <div class="kaaba-icon">🕋</div>
+                  <div class="needle-shaft"></div>
+                </div>
+              </div>
+              <div class="compass-center-dot"></div>
+              <div class="compass-top-pointer">▼</div>
+            </div>
+          </div>
+          <div class="compass-actions">
+            <button id="enableCompassBtn" class="btn-primary btn-emerald">🧭 Activate Live iPhone Compass</button>
+            <button id="useGpsQiblahBtn" class="btn-secondary">📍 Use Exact GPS Location</button>
+          </div>
+          <p id="compassStatusNote" class="muted-note">Hold your iPhone flat like a real compass. On desktop, the gold Kaaba arrow shows the exact direction from North.</p>
+        </div>
+      </section>
+
+      <!-- TAB 4: DUAS & ADHKAR (HISNUL MUSLIM) -->
+      <section id="tab-duas" class="tab-panel">
+        <div class="hero-card hero-duas">
+          <div class="hero-top-row">
+            <span class="pill pill-gold">🤲 HISNUL MUSLIM</span>
+            <span class="pill pill-dark">Quran &amp; Sunnah</span>
+          </div>
+          <h2 class="hero-heading">Duas &amp; Adhkar</h2>
+          <p class="hero-subtext">Authentic supplications and remembrances with Arabic, pronunciation, translation &amp; tap-to-count Tasbih.</p>
+        </div>
+
+        <div class="search-row">
+          <input id="duaSearchInput" type="search" class="search-input" placeholder="Search dua (e.g. anxiety, travel, iftar, morning)…" />
+        </div>
+
+        <div id="duaCategoryGrid" class="dua-cat-grid"></div>
+        <div id="duaList" class="dua-list"></div>
+      </section>
+
+      <!-- TAB 5: AUTHENTIC HADITH -->
+      <section id="tab-hadith" class="tab-panel">
+        <div class="hero-card hero-hadith">
+          <div class="hero-top-row">
+            <span class="pill pill-violet">📜 AUTHENTIC HADITH</span>
+            <span class="pill pill-dark" id="hadithDailySource">40 Hadith Nawawi</span>
+          </div>
+          <div class="hadith-daily-label">HADITH OF THE DAY</div>
+          <p id="hadithDailyText" class="hadith-daily-text">Loading authentic Hadith…</p>
+        </div>
+
+        <div class="chip-row" id="hadithBookChips">
+          <button class="filter-chip active" data-hadith-book="nawawi">40 Nawawi</button>
+          <button class="filter-chip" data-hadith-book="bukhari">Sahih Bukhari</button>
+          <button class="filter-chip" data-hadith-book="muslim">Sahih Muslim</button>
+          <button class="filter-chip" data-hadith-book="abudawud">Abu Dawud</button>
+          <button class="filter-chip" data-hadith-book="tirmidhi">Tirmidhi</button>
+        </div>
+
+        <div class="search-row">
+          <input id="hadithSearchInput" type="search" class="search-input" placeholder="Search within collection (e.g. prayer, mercy, charity, fasting)…" />
+        </div>
+
+        <div id="hadithStatusNote" class="muted-note"></div>
+        <div id="hadithList" class="hadith-list"></div>
+        <div class="load-more-wrap">
+          <button id="loadMoreHadithBtn" class="btn-secondary hidden">Load More Hadiths</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="prayer">
+        <span class="nav-icon">🕌</span>
+        <span>Prayer</span>
+      </button>
+      <button class="nav-btn" data-tab="quran">
+        <span class="nav-icon">📖</span>
+        <span>Quran</span>
+      </button>
+      <button class="nav-btn" data-tab="qiblah">
+        <span class="nav-icon">🧭</span>
+        <span>Qiblah</span>
+      </button>
+      <button class="nav-btn" data-tab="duas">
+        <span class="nav-icon">🤲</span>
+        <span>Duas</span>
+      </button>
+      <button class="nav-btn" data-tab="hadith">
+        <span class="nav-icon">📜</span>
+        <span>Hadith</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: City & Calculation Council Settings -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Location &amp; Prayer Council</h3>
+        <button id="closeSettingsModal" class="circle-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <button id="useGpsCityBtn" class="btn-primary btn-emerald full-width">📍 Detect My Current Location (GPS)</button>
+        <div class="field-group">
+          <label for="cityInput">City</label>
+          <input id="cityInput" type="text" class="text-input" placeholder="e.g. Phoenix, London, Makkah, Toronto" />
+        </div>
+        <div class="field-group">
+          <label for="countryInput">Country</label>
+          <input id="countryInput" type="text" class="text-input" placeholder="e.g. US, UK, Saudi Arabia, Canada" />
+        </div>
+        <div class="field-group">
+          <label for="councilSelect">Calculation Council</label>
+          <select id="councilSelect" class="select-input">
+            <option value="2">ISNA — Islamic Society of North America</option>
+            <option value="3">MWL — Muslim World League</option>
+            <option value="4">Umm al-Qura University, Makkah</option>
+            <option value="5">Egyptian General Authority of Survey</option>
+            <option value="1">University of Islamic Sciences, Karachi</option>
+            <option value="15">Moonsighting Committee Worldwide</option>
+            <option value="8">Gulf Region</option>
+            <option value="9">Kuwait</option>
+            <option value="10">Qatar</option>
+            <option value="12">UOIF — France</option>
+            <option value="13">Diyanet — Turkey</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="schoolSelect">Asr Juristic Method</label>
+          <select id="schoolSelect" class="select-input">
+            <option value="0">Standard (Shafi, Maliki, Hanbali)</option>
+            <option value="1">Hanafi</option>
+          </select>
+        </div>
+        <button id="savePrayerSettingsBtn" class="btn-primary btn-sapphire full-width">Save &amp; Refresh Times</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Ramadan 30-Day Timetable -->
+  <div id="ramadanModal" class="modal-backdrop hidden">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h3 id="ramadanModalTitle">🌙 Ramadan Suhoor &amp; Iftar</h3>
+        <button id="closeRamadanModal" class="circle-btn">✕</button>
+      </div>
+      <div id="ramadanTableBody" class="modal-body ramadan-table-body"></div>
+    </div>
+  </div>
+
+  <script src="duas-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
