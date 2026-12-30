@@ -1,6 +1,6 @@
-# DeenFlow — Future Native iPhone App & Widgets Roadmap
+# DeenODunya — Future Native iPhone App & Widgets Roadmap
 
-When we convert **DeenFlow** from a Cloudflare Pages web app into a native SwiftUI iPhone app (`deenflow-ios`), include these **Lock Screen & Home Screen Widgets** (via `WidgetKit` + `ActivityKit`):
+When we convert **DeenODunya** from a Cloudflare Pages web app into a native SwiftUI iPhone app (`deenodunya-ios`), include these **Lock Screen & Home Screen Widgets** (via `WidgetKit` + `ActivityKit`):
 
 ## 1. Lock Screen Widgets (AccessoryCircular / AccessoryRectangular)
 - **Next Prayer Countdown (Rectangular):** Displays next prayer name (e.g. `Maghrib`), exact time (`5:30 PM`), and live countdown (`in 42m`) right under the Lock Screen clock.

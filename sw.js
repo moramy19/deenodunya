@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deenflow-v1';
+const CACHE_NAME = 'deenodunya-v2';
 const APP_SHELL = [
   '/',
   '/index.html',

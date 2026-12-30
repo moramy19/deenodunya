@@ -1,10 +1,10 @@
-# DeenFlow — Project Rules
+# DeenODunya — Project Rules
 
 ## Communication Style
 - The user is a beginner. Always explain changes in short, plain English.
 
 ## Project Overview
-- **DeenFlow** is a live Islamic spirituality PWA hosted on Cloudflare Pages (`https://deenflow.pages.dev`, GitHub repo `moramy19/deenflow`).
+- **DeenODunya** is a live Islamic spirituality PWA hosted on Cloudflare Pages (`https://deenodunya.pages.dev`, GitHub repo `moramy19/deenodunya`).
 - Features: Holy Quran (Uthmani Arabic + Quran.com certified pronunciation transliteration + M.A.S. Abdel Haleem & Dr. Mustafa Khattab translations + Mishary Alafasy audio), Daily Prayer Times (any city + 11 calculation councils), Ramadan Countdown & Suhoor/Iftar timetable, Live Qiblah Compass, Nearest Masjids finder, Authentic Hadith collections, and 6-category Hisnul Muslim Duas & Adhkar.
 - See `ROADMAP.md` for planned **Lock Screen & Home Screen Widgets** when converting DeenFlow into a native iPhone app.
 
